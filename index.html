@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安徽省宿州市砀山县 - 梨都之乡</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* 导航栏 */
+        nav {
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c23 100%);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* 英雄区 */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                        url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1920') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 600px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.8rem;
+            margin-top: 1rem;
+            color: #ffd700;
+        }
+
+        /* 通用容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* 章节标题 */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #2d5016;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #4a7c23;
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* 关于砀山 */
+        .about {
+            background: #f8f9fa;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-item .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #4a7c23;
+        }
+
+        /* 特产部分 */
+        .specialty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .specialty-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .specialty-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .specialty-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .specialty-card .content {
+            padding: 1.5rem;
+        }
+
+        .specialty-card h3 {
+            color: #2d5016;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .specialty-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2d5016;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        /* 景点部分 */
+        .attractions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .attraction-card {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            height: 400px;
+        }
+
+        .attraction-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .attraction-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .attraction-card .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 2rem 1.5rem;
+        }
+
+        .attraction-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .attraction-card p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* 页脚 */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        .footer-info {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: center;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* 滚动动画 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#home">首页</a></li>
+            <li><a href="#about">走进砀山</a></li>
+            <li><a href="#specialty">家乡特产</a></li>
+            <li><a href="#attractions">家乡美景</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <h1>安徽省宿州市砀山县</h1>
+        <p class="subtitle">中国酥梨之乡 · 皖北明珠</p>
+        <p>位于安徽省最北端，苏、鲁、豫、皖四省交界处</p>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title fade-in">走进砀山</h2>
+            <div class="about-content fade-in">
+                <div class="about-text">
+                    <p>砀山县历史悠久，文化底蕴深厚。早在秦朝时就已设县，有2200多年的历史。这里是五代梁王朱温故里，也是闻名遐迩的"中国酥梨之乡"。</p>
+                    <br>
+                    <p>砀山地处黄河故道，黄河改道后留下了大片沙土地，独特的土壤和气候条件非常适宜梨树生长。目前全县酥梨种植面积达数十万亩，每到春天，梨花盛开，如雪似玉；秋天硕果累累，酥脆多汁。</p>
+                    <br>
+                    <p>除了酥梨，砀山还拥有丰富的旅游资源。百年黄河故道穿境而过，梨树王、梨花广场、砀山博物馆等景点吸引着八方来客。</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <div class="number">2200+</div>
+                        <div>年历史</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="number">100万+</div>
+                        <div>人口</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="number">50万+</div>
+                        <div>亩酥梨</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="number">4A</div>
+                        <div>景区等级</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="specialty">
+        <div class="container">
+            <h2 class="section-title fade-in">家乡特产</h2>
+            <div class="specialty-grid">
+                <div class="specialty-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1570913149827-d2ac84ab3f9a?w=600" alt="砀山酥梨">
+                    <div class="content">
+                        <h3>砀山酥梨</h3>
+                        <p>国家地理标志产品，果肉洁白如玉，酥脆甘甜多汁，有"果宗"、"蜜父"之称。曾被历代朝廷列为贡品，如今更是走向全国、出口海外。</p>
+                        <span class="tag">国家地理标志</span>
+                    </div>
+                </div>
+                <div class="specialty-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=600" alt="砀山黄桃">
+                    <div class="content">
+                        <h3>砀山黄桃</h3>
+                        <p>砀山是著名的黄桃之乡，果肉金黄，香气浓郁，肉质细腻。制成的黄桃罐头远销海内外，是烘焙和甜品的最佳搭档。</p>
+                        <span class="tag">黄桃之乡</span>
+                    </div>
+                </div>
+                <div class="specialty-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1568702846914-96b305d2uj89?w=600" alt="砀山苔干">
+                    <div class="content">
+                        <h3>砀山苔干</h3>
+                        <p>又名"响菜"，是砀山传统特产。苔干清香爽口，营养丰富，可凉拌、热炒、做汤，是餐桌上的美味佳肴，被誉为"蔬菜之王"。</p>
+                        <span class="tag">传统特产</span>
+                    </div>
+                </div>
+                <div class="specialty-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1509670811615-bb8b07cb3caf?w=600" alt="砀山香油">
+                    <div class="content">
+                        <h3>砀山小磨香油</h3>
+                        <p>采用传统石磨工艺，精选优质芝麻，香味浓郁，纯正持久。是烹饪提香的上好调料，也是馈赠亲友的佳品。</p>
+                        <span class="tag">传统工艺</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="attractions" style="background: #f8f9fa;">
+        <div class="container">
+            <h2 class="section-title fade-in">家乡美景</h2>
+            <div class="attractions-grid">
+                <div class="attraction-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?w=800" alt="梨树王景区">
+                    <div class="overlay">
+                        <h3>梨树王景区</h3>
+                        <p>百年老梨树王，树冠如盖，春季梨花似雪，秋季果实累累。是砀山酥梨的代表性景观，也是游客必到的打卡地。</p>
+                    </div>
+                </div>
+                <div class="attraction-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1507041957456-9c397ce39c97?w=800" alt="黄河故道">
+                    <div class="overlay">
+                        <h3>黄河故道湿地公园</h3>
+                        <p>百年黄河故道，碧波荡漾，绿树成荫。是休闲垂钓、观光游览的好去处，展现着砀山独特的自然风光。</p>
+                    </div>
+                </div>
+                <div class="attraction-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=800" alt="梨花广场">
+                    <div class="overlay">
+                        <h3>梨花广场</h3>
+                        <p>砀山标志性建筑，夜晚灯光璀璨，音乐喷泉变幻莫测。广场上的梨花雕塑栩栩如生，展现梨都风采。</p>
+                    </div>
+                </div>
+                <div class="attraction-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1518173946687-a4c036bc1e3b?w=800" alt="砀山梨园">
+                    <div class="overlay">
+                        <h3>砀山梨园</h3>
+                        <p>春天千树万树梨花开，如诗如画；秋天硕果压枝，飘香四溢。四季皆有不同的美，让人流连忘返。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>安徽省宿州市砀山县</p>
+        <p class="footer-info">欢迎来到我的家乡 · 砀山</p>
+        <p class="footer-info">© 2026 砀山 · 中国酥梨之乡</p>
+    </footer>
+
+    <script>
+        // 滚动动画
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
